@@ -1,6 +1,7 @@
 name: Deploy mdBook to GitHub Pages
 
 on:
+  pull_request:
   push:
     branches:
       - main
@@ -48,6 +49,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
